@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>手势圣诞树 · Gesture Christmas Tree</title>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="welcome" class="overlay">
+      <div class="welcome-card">
+        <div class="welcome-kicker">HAND-TRACKED · OFFLINE</div>
+        <h1>MERRY<br />CHRISTMAS</h1>
+        <div class="gold-line"></div>
+        <p class="welcome-sub">用手势旋转、缩放这棵圣诞树<br />捏合旋转 · 张开放大 · 握拳缩小 · 比心成爱心</p>
+        <div id="mobileNotice" class="mobile-notice hidden">
+          检测到你正在手机上打开<br />手势交互需要电脑摄像头，请改用带摄像头的电脑浏览器访问
+        </div>
+        <div class="welcome-actions">
+          <button id="btnStart" class="btn btn-primary">开启摄像头</button>
+          <button id="btnMouse" class="btn btn-ghost">仅鼠标模式</button>
+        </div>
+        <p class="credit">制作：@Chamwayn · Naiwa_Christmas</p>
+        <p class="privacy">全程浏览器本地识别，摄像头画面不会上传</p>
+      </div>
+    </div>
+
+    <div id="hud" class="hud">
+      <button id="btnAdd" class="add-fab">＋ 添加图片</button>
+      <div id="status" class="panel status">
+        <div class="status-row">
+          <span class="status-dot"></span>
+          <span id="statusText">初始化中…</span>
+        </div>
+        <div class="status-meta">
+          <span id="zoomText">缩放 100%</span>
+          <span id="heartChip" class="chip hidden">♥ 爱心模式</span>
+        </div>
+        <div id="metrics" class="metrics">捏合指数 – · 伸展度 –</div>
+      </div>
+
+      <div class="panel side">
+        <canvas id="preview" width="176" height="132"></canvas>
+        <div class="side-actions">
+          <button id="btnUpload" class="btn btn-small">上传照片</button>
+          <button id="btnReset" class="btn btn-small btn-ghost">复位</button>
+          <button id="btnMusic" class="btn btn-small btn-ghost">音乐：关</button>
+        </div>
+        <p class="side-hint">点击树上的照片卡可单独替换<br />按键：H 隐藏界面 · L 爱心 · R 复位 · M 音乐</p>
+      </div>
+
+      <div class="hud-credit">@Chamwayn · Naiwa_Christmas</div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <div id="addModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-title">添加照片</div>
+        <p class="modal-sub">拖拽图片到这里，或点击选择 · 仅本次会话有效</p>
+        <label id="dropZone" class="drop-zone">
+          <input id="addInput" type="file" accept="image/*" multiple hidden />
+          <span>点击选择图片，或把图片拖进来</span>
+        </label>
+        <div id="addThumbs" class="thumbs"></div>
+        <div class="modal-actions">
+          <button id="btnAddCancel" class="btn btn-small btn-ghost">取消</button>
+          <button id="btnAddApply" class="btn btn-small btn-primary">添加到圣诞树</button>
+        </div>
+      </div>
+    </div>
+
+    <video id="camera" playsinline autoplay muted></video>
+    <input id="fileInput" type="file" accept="image/*" multiple hidden />
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
