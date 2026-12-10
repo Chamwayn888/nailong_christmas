@@ -48,10 +48,11 @@ export class GestureTracker {
   }
 
   async init() {
-    const fileset = await FilesetResolver.forVisionTasks('/mediapipe-wasm');
+    const base = import.meta.env.BASE_URL;
+    const fileset = await FilesetResolver.forVisionTasks(`${base}mediapipe-wasm`);
     const options = {
       baseOptions: {
-        modelAssetPath: '/models/hand_landmarker.task',
+        modelAssetPath: `${base}models/hand_landmarker.task`,
         delegate: 'GPU',
       },
       runningMode: 'VIDEO',

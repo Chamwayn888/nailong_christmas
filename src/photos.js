@@ -201,11 +201,11 @@ const PATTERNS = [
 export const DEFAULT_PATTERN_COUNT = PATTERNS.length;
 
 export const DEFAULT_PHOTOS = [
-  '/photos/nailong-1.png',
-  '/photos/nailong-2.png',
-  '/photos/nailong-3.png',
-  '/photos/nailong-4.png',
-];
+  'photos/nailong-1.png',
+  'photos/nailong-2.png',
+  'photos/nailong-3.png',
+  'photos/nailong-4.png',
+].map((p) => `${import.meta.env.BASE_URL}${p}`);
 
 function makeTexture(canvas) {
   const tex = new THREE.CanvasTexture(canvas);
